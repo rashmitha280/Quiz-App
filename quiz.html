@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizMaster - Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div><strong>QuizMaster</strong></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="categories.html">Categories</a></li>
+      </ul>
+      <a href="login.html"><button class="login-btn">Login</button></a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="quiz-section" class="quiz-container">
+      <h2 id="quiz-title">Category</h2>
+      <h3 id="question">Question</h3>
+      <ul id="answers" class="answer-list"></ul>
+      <button id="next-btn" class="next-btn">Next Question</button>
+      <p id="feedback" class="feedback"></p>
+    </section>
+  </main>
+
+  <script>
+    const quizzes = {
+      "General": [
+        { question: "What is the capital of India?", answers: ["Mumbai", "Delhi", "Kolkata", "Chennai"], correct: "Delhi" },
+        { question: "Which is the largest ocean?", answers: ["Atlantic", "Indian", "Arctic", "Pacific"], correct: "Pacific" }
+      ],
+      "Science": [
+        { question: "What gas do plants absorb?", answers: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], correct: "Carbon Dioxide" },
+        { question: "Which planet has rings?", answers: ["Earth", "Mars", "Saturn", "Venus"], correct: "Saturn" }
+      ]
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const category = urlParams.get("cat") || "General";
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const quizTitle = document.getElementById("quiz-title");
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const nextBtn = document.getElementById("next-btn");
+    const feedbackEl = document.getElementById("feedback");
+
+    function loadQuestion() {
+      const currentQ = quizzes[category][currentQuestionIndex];
+      quizTitle.textContent = category + " Quiz";
+      questionEl.textContent = currentQ.question;
+      answersEl.innerHTML = "";
+      currentQ.answers.forEach(ans => {
+        const li = document.createElement("li");
+        li.textContent = ans;
+        li.onclick = () => checkAnswer(ans, currentQ.correct);
+        answersEl.appendChild(li);
+      });
+      feedbackEl.textContent = "";
+      nextBtn.style.display = "none";
+    }
+
+    function checkAnswer(ans, correct) {
+      if (ans === correct) {
+        feedbackEl.textContent = "✅ Correct!";
+        score++;
+      } else {
+        feedbackEl.textContent = "❌ Wrong! Correct answer: " + correct;
+      }
+      nextBtn.style.display = "block";
+    }
+
+    nextBtn.onclick = () => {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < quizzes[category].length) {
+        loadQuestion();
+      } else {
+        questionEl.textContent = "Quiz Completed!";
+        answersEl.innerHTML = "";
+        feedbackEl.textContent = `Your Score: ${score}/${quizzes[category].length}`;
+        nextBtn.style.display = "none";
+      }
+    };
+
+    loadQuestion();
+  </script>
+</body>
+</html>

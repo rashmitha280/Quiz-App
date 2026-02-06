@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizMaster - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .progress-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .progress-container h2 {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .score-history {
+      list-style: none;
+      padding: 0;
+    }
+    .score-history li {
+      background: #ecf0f1;
+      padding: 0.8rem;
+      margin-bottom: 0.6rem;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div><strong>QuizMaster</strong></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="categories.html">Categories</a></li>
+      </ul>
+      <input type="text" placeholder="Search..." class="search-bar">
+      <a href="login.html"><button class="login-btn">Login</button></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Your Dashboard</h1>
+      <p>Track your progress, see your quiz scores, and challenge yourself further.</p>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-container">
+      <h2>📊 Your Quiz History</h2>
+      <ul id="score-history" class="score-history">
+        <li>Loading your progress...</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // Load score history from localStorage
+    const scoreHistory = JSON.parse(localStorage.getItem("scoreHistory")) || [];
+    const scoreList = document.getElementById("score-history");
+
+    scoreList.innerHTML = ""; // clear default
+
+    if (scoreHistory.length === 0) {
+      scoreList.innerHTML = "<li>No progress yet. Start a quiz!</li>";
+    } else {
+      scoreHistory.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = `${s.date} - ${s.category}: ${s.score}/${s.total}`;
+        scoreList.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
